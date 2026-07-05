@@ -1,0 +1,28 @@
+{
+  "capability": "OCR",
+  "strategy": "latency",
+  "vendors": [
+    {
+      "name": "VendorX",
+      "weight": 50,
+      "costPerRequest": 2.0,
+      "timeoutMs": 2500,
+      "rateLimitPerMinute": 80,
+      "priority": 1,
+      "supportedFeatures": ["OCR", "TABLE_EXTRACTION"]
+    },
+    {
+      "name": "VendorY",
+      "weight": 50,
+      "costPerRequest": 1.8,
+      "timeoutMs": 2000,
+      "rateLimitPerMinute": 80,
+      "priority": 2,
+      "supportedFeatures": ["OCR"]
+    }
+  ],
+  "failoverThresholds": {
+    "latencyMs": 2500,
+    "errorRatePct": 10
+  }
+}
